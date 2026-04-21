@@ -1,0 +1,235 @@
+.sidebar {
+  width: 280px;
+  min-width: 250px;
+  max-width: 320px;
+  background-color: #0a0a0a;
+  border-right: 1px solid #222222;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  transition: width 0.3s ease, min-width 0.3s ease;
+
+  &.collapsed {
+    width: 60px;
+    min-width: 60px;
+    max-width: 60px;
+  }
+
+  .sidebar-header {
+    padding: 0 20px 20px;
+    border-bottom: 1px solid #222222;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .app-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .sidebar-toggle-btn {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 6px;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+    }
+  }
+
+  .sidebar-actions {
+    padding: 20px;
+    border-bottom: 1px solid #222222;
+
+    .new-chat-btn,
+    .delete-all-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #333333;
+      border-radius: 8px;
+      background: transparent;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      margin-bottom: 12px;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: #444444;
+      }
+    }
+
+    .delete-all-btn {
+      color: #ff4444;
+      border-color: #331111;
+
+      &:hover {
+        background: rgba(255, 68, 68, 0.1);
+        border-color: #442222;
+      }
+    }
+  }
+
+  &.collapsed {
+    .sidebar-actions {
+      padding: 12px;
+
+      .new-chat-btn,
+      .delete-all-btn {
+        justify-content: center;
+        padding: 12px;
+      }
+    }
+
+    .history-section,
+    .sidebar-footer {
+      padding: 12px;
+    }
+
+    .user-info {
+      justify-content: center;
+    }
+  }
+
+  .history-section {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: #333333;
+      border-radius: 2px;
+    }
+
+    .history-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #888888;
+      text-transform: uppercase;
+      margin: 0 0 4px 0;
+    }
+
+    .history-subtitle {
+      font-size: 11px;
+      color: #666666;
+      margin: 0 0 16px 0;
+    }
+
+    .history-list {
+      .history-item {
+        padding: 10px 12px;
+        border-radius: 6px;
+        font-size: 14px;
+        color: #cccccc;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        margin-bottom: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.05);
+          color: #ffffff;
+        }
+
+        &.active {
+          background: rgba(16, 163, 127, 0.1);
+          color: #10a37f;
+        }
+
+        .history-item-content {
+          flex: 1;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .history-item-delete {
+          background: transparent;
+          border: none;
+          color: #666666;
+          cursor: pointer;
+          padding: 4px;
+          border-radius: 4px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-left: 8px;
+          opacity: 0;
+          transition: all 0.15s ease;
+
+          &:hover {
+            background: rgba(255, 68, 68, 0.1);
+            color: #ff4444;
+          }
+        }
+
+        &:hover .history-item-delete {
+          opacity: 1;
+        }
+      }
+    }
+
+    .empty-history {
+      .history-item {
+        color: #666666;
+        cursor: default;
+
+        &:hover {
+          background: transparent;
+          color: #666666;
+        }
+      }
+    }
+  }
+
+  .sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid #222222;
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .user-avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #10a37f;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        color: #ffffff;
+      }
+
+      .user-name {
+        font-size: 14px;
+        color: #ffffff;
+      }
+    }
+  }
+}

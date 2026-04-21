@@ -1,0 +1,162 @@
+/* 完全按照参考图片重新设计的消息气泡样式 */
+.message-container {
+  margin-bottom: 24px;
+}
+
+.message-bubble {
+  max-width: 80%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  position: relative;
+  transition: background-color 0.3s ease;
+  margin-bottom: 12px;
+
+  &.user {
+    align-self: flex-end;
+    background: #222222;
+    border-bottom-right-radius: 4px;
+    margin-left: auto;
+
+    .message-lang {
+      color: #888888;
+    }
+  }
+
+  &.assistant {
+    align-self: flex-start;
+    background: #111111;
+    border-bottom-left-radius: 4px;
+    margin-right: auto;
+    border: 1px solid #333333;
+
+    .message-lang {
+      color: #888888;
+    }
+  }
+
+  .message-header {
+    font-size: 12px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 8px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .message-content {
+    font-size: 14px;
+    line-height: 1.4;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    position: relative;
+
+    p {
+      margin: 0;
+      color: #ffffff;
+    }
+  }
+
+  .content-section {
+    margin-bottom: 4px;
+
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      opacity: 0.5;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+  }
+
+  .translation-divider {
+    height: 1px;
+    background: #333333;
+    margin: 12px 0;
+  }
+
+  .message-actions {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.15s;
+
+    .action-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      border-radius: 4px;
+      color: #888888;
+      padding: 4px 6px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.15s;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.2);
+        color: #ffffff;
+      }
+    }
+  }
+
+  &:hover .message-actions {
+    opacity: 1;
+  }
+}
+
+/* 内联加载状态 */
+.loading-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  margin-bottom: 8px;
+
+  .loading-spinner-small {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #333333;
+    border-top: 2px solid #10a37f;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  .loading-text {
+    font-size: 13px;
+    color: #888888;
+  }
+}
+
+/* 保留旧版样式兼容性 */
+.loading-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #111111;
+  border: 1px solid #333333;
+  border-radius: 12px;
+  margin: 8px 0;
+
+  .loading-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #333333;
+    border-top: 2px solid #10a37f;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  .loading-text {
+    font-size: 14px;
+    color: #888888;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

@@ -1,0 +1,129 @@
+/* TranslationApp主容器样式 */
+.translation-app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background-color: #000000;
+  color: #ffffff;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  .main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #000000;
+    overflow: hidden;
+  }
+
+  .error-toast {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #221111;
+    border: 1px solid #442222;
+    border-radius: 8px;
+    padding: 12px 20px;
+    color: #ff6b6b;
+    font-size: 14px;
+    z-index: 100;
+    animation: slideUp 0.3s ease;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .translation-app {
+    flex-direction: column;
+
+    .main-content {
+      flex: 1;
+    }
+  }
+}
+
+/* 重新翻译Dialog样式 */
+.language-select {
+  background: #111111;
+  border: 1px solid #333333;
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease;
+  width: 100%;
+
+  &:focus {
+    border-color: #10a37f;
+  }
+
+  option {
+    background: #111111;
+    color: #ffffff;
+  }
+}
+
+.action-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &.primary {
+    background: #10a37f;
+    color: white;
+
+    &:hover {
+      background: #0e9171;
+    }
+
+    &.white-bg {
+      background: white;
+      color: black;
+
+      &:hover {
+        background: #f0f0f0;
+      }
+    }
+  }
+
+  &.secondary {
+    background: #333333;
+    color: white;
+
+    &:hover {
+      background: #444444;
+    }
+  }
+}

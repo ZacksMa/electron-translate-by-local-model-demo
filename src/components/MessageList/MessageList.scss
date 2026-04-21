@@ -1,0 +1,50 @@
+.messages-container {
+  flex: 1;
+  padding: 20px;
+  overflow: hidden;
+
+  .empty-state {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .empty-state-content {
+      text-align: center;
+
+      h3 {
+        font-size: 18px;
+        font-weight: 600;
+        color: #ffffff;
+        margin: 0 0 8px 0;
+      }
+
+      p {
+        font-size: 14px;
+        color: #888888;
+        margin: 0;
+      }
+    }
+  }
+
+  .conversation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100%;
+  }
+
+  /* react-window 滚动条样式 */
+  & .react-window {
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: #333333;
+      border-radius: 3px;
+    }
+  }
+}

@@ -1,0 +1,54 @@
+.main-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 20px;
+  border-bottom: 1px solid #222222;
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    .translate-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+        accent-color: #10a37f;
+      }
+
+      label {
+        color: #ffffff;
+        font-size: 14px;
+        cursor: pointer;
+      }
+    }
+
+    .language-select {
+      background: #111111;
+      border: 1px solid #333333;
+      border-radius: 8px;
+      color: #ffffff;
+      padding: 8px 12px;
+      font-size: 14px;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s ease;
+
+      &:focus {
+        border-color: #10a37f;
+      }
+
+      option {
+        background: #111111;
+        color: #ffffff;
+      }
+    }
+  }
+}
