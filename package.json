@@ -25,7 +25,7 @@
     "@ricky0123/vad-web": "^0.0.30",
     "@sapphi-red/web-noise-suppressor": "^0.3.5",
     "clsx": "^2.1.1",
-    "electron-store": "^8.1.0",
+    "electron-store": "^11.0.2",
     "electron-updater": "^6.3.9",
     "idb": "^8.0.3",
     "lucide-react": "^1.8.0",
